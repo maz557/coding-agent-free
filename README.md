@@ -26,7 +26,7 @@ An interactive AI coding assistant that runs in your **terminal** or **web brows
 | Problem | Solution |
 |---------|----------|
 | Coding assistants cost $20/month (ChatGPT+, Claude Pro) | **100% free** — uses free-tier OpenRouter, Groq, Google, DeepSeek, Mistral + local models |
-| One provider goes down / rate-limited | **13 providers** — auto-fallback on 429 + auto-routing (`auto/coding`, `auto/fast`, etc.) + manual `/model <n>` |
+| One provider goes down / rate-limited | **14 providers** — auto-fallback on 429 + auto-routing (`auto/coding`, `auto/fast`, etc.) + manual `/model <n>` |
 | No internet access / restricted region | **Local models** (Ollama, LM Studio, Llama.cpp) — fully offline |
 | Privacy concerns with cloud APIs | Run **local models only** — zero data leaves your machine |
 | Setup is too complex | **`npm run setup`** — interactive wizard, no manual `.env` editing |
@@ -42,7 +42,7 @@ An interactive AI coding assistant that runs in your **terminal** or **web brows
 
 ### Key Features
 
-- **13 providers** — OpenRouter, Groq, Google, DeepSeek, Mistral, Anthropic, Together AI, Perplexity, xAI (Grok), Cohere + Ollama, LM Studio, Llama.cpp
+- **14 providers** — OpenRouter, Groq, Google, DeepSeek, Mistral, Anthropic, Together AI, Perplexity, xAI (Grok), Cohere, Cerebras + Ollama, LM Studio, Llama.cpp
 - **MCP (Model Context Protocol)** — connect external tools (filesystem, GitHub API, databases, custom servers). Stdio + HTTP/SSE transports. `/mcp list/connect/disconnect/toggle`
 - **LSP (Language Server Protocol)** — `code_definition`, `code_references`, `code_hover` tools. Supports TypeScript, JavaScript, Python (pyright), Rust (rust-analyzer), Go (gopls). `/lsp` toggle
 - **Multi-session management** — named sessions in `sessions/` directory, auto-title, modelPreset metadata. Work on multiple projects independently and switch between them at any time. `/session list/new/rename/delete`
@@ -55,7 +55,7 @@ An interactive AI coding assistant that runs in your **terminal** or **web brows
 - **Model discovery** — auto-detect available models from each provider on invalid model names (400 error); manual `/discover` command and `GET /api/discover` endpoint
 - **User presets** — save/add/remove your own models with `/save`, `/add`, `/remove`
 - **Fallback chain** — auto-fallback across providers on rate limit (429), plus model-level fallbacks
-- **17 built-in tools** — read, write, list, create_folder, delete_file, delete_folder, append_file, copy_file, move_file, file_info, search_content, replace_in_file, run_command, git_diff, git_commit, git_log, web_search
+- **21 built-in tools** — read, write, list, create_folder, delete_file, delete_folder, append_file, copy_file, move_file, file_info, search_content, replace_in_file, run_command, git_diff, git_commit, git_log, web_search, create_project, read_project_docs, update_project_docs, verify_project_spec
 - **Token compression** — head+tail truncation + automatic duplicate removal
 - **Sliding window context** — keeps the last 20 exchanges, auto-trims (configurable)
 - **Smart loop detection** — stops after 3× identical or 5× consecutive tool calls
@@ -163,6 +163,7 @@ Configures **Cline**, **Continue.dev**, and **Cursor** to use the local API prox
 | `PERPLEXITY_API_KEY` | No* | $5 free credit | https://www.perplexity.ai/settings/api |
 | `XAI_API_KEY` | No* | Free tier (limited) | https://console.x.ai |
 | `COHERE_API_KEY` | No* | Free tier (1000 req/month) | https://dashboard.cohere.com/api-keys |
+| `CEREBRAS_API_KEY` | No* | Free tier available | https://cloud.cerebras.ai |
 | `OLLAMA_HOST` | No | — | Ollama server URL (default: `http://localhost:11434/v1`) |
 | `LMSTUDIO_HOST` | No | — | LM Studio URL (default: `http://localhost:1234/v1`) |
 | `LLAMACPP_HOST` | No | — | Llama.cpp URL (default: `http://localhost:8080/v1`) |
@@ -345,6 +346,11 @@ Web UI features:
 | `git_commit` | Create a new git commit with a message |
 | `git_log` | Show commit history with optional file path filter |
 | `switch_mode` | Switch between build (full) and plan (read-only) mode — agent-controlled |
+| `web_search` | Search the web (DuckDuckGo, then Bing, then Google) — free, no API key |
+| `create_project` | Generate project specification documents (PRD, tech design, API spec, test plan) for review before implementation |
+| `read_project_docs` | Read the project specification documents during implementation |
+| `update_project_docs` | Update specification documents when requirements change |
+| `verify_project_spec` | Final evaluation of the implementation against the specification documents and plan |
 
 #### LSP Tools (toggle with `/lsp`)
 
@@ -640,7 +646,7 @@ Reset mid-session with `/reset` if context gets stale.
 
 ## Tests
 
-- `npm run test:unit` — **334** unit tests (19 files)
+- `npm run test:unit` — **357** unit tests (19 files)
 - `npm run test:integration` — 26 provider integration tests
 - `npm test` — 35 integration tests (provider connectivity)
 - CI: `.github/workflows/ci.yml` runs all tests on Windows (Node 22) — Linux/macOS also supported but tested manually
